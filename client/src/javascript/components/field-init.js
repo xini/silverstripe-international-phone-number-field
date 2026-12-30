@@ -56,6 +56,7 @@ export function initInternationalPhoneField(scope = document) {
 				geoIpLookup: geoLookup,
 				initialCountry: initialCountry,
                 numberDisplayFormat: "NATIONAL",
+				allowedNumberTypes: ["MOBILE", "FIXED_LINE", "TOLL_FREE", "VOIP", "SHARED_COST", "UAN"],
                 onlyCountries: field.getAttribute('data-onlycountries') ? field.getAttribute('data-onlycountries').split('-') : [],
 				countryOrder: field.getAttribute('data-preferredcountries') ? field.getAttribute('data-preferredcountries').split('-') : null,
 				excludeCountries: field.getAttribute('data-excludedcountries') ? field.getAttribute('data-excludedcountries').split('-') : [],
