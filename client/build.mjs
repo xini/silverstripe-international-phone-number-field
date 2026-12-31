@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
@@ -19,8 +19,10 @@ const buildJs = !args.has('--css');
 async function styles() {
     const source = path.join(root, 'src/scss');
     const destination = path.join(output, 'css');
+    await rm(destination, { recursive: true, force: true });
     await mkdir(destination, { recursive: true });
     const images = path.join(output, 'images');
+    await rm(images, { recursive: true, force: true });
     await mkdir(images, { recursive: true });
     for (const file of ['flags.webp', 'flags@2x.webp']) {
         await copyFile(path.join(root, 'node_modules/intl-tel-input/dist/img', file), path.join(images, file));
@@ -40,12 +42,26 @@ async function styles() {
 async function scripts() {
     const source = path.join(root, 'src/javascript');
     const destination = path.join(output, 'javascript');
+    await rm(destination, { recursive: true, force: true });
     await mkdir(destination, { recursive: true });
     for (const file of await readdir(source)) {
         if (!file.endsWith('.js')) continue;
-        const bundle = await rolldown({ input: path.join(source, file), platform: 'browser' });
+        const bundle = await rolldown({
+            input: path.join(source, file),
+            platform: 'browser',
+            resolve: { extensions: ['.js', '.mjs', '.json'] },
+        });
         try {
-            await bundle.write({ file: path.join(destination, file), format: 'es', sourcemap: true, minify: !debug });
+            const isUtils = file === 'intl-phone-number-utils.js';
+            await bundle.write({
+                file: path.join(destination, file),
+                format: isUtils ? 'es' : 'iife',
+                sourcemap: debug,
+                minify: debug ? false : {
+                    compress: { dropConsole: true },
+                    mangle: true,
+                },
+            });
         } finally {
             await bundle.close();
         }
