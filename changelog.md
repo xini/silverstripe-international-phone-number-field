@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [6.2.1]
+
+* fix building classic entry scripts as `iife`
+* update deprecated intlTelInput options
+
 ## [6.2.0]
 
 * re-allow common business or internet phone numbers (restricted since intl-tel-input v26)
