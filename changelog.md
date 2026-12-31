@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [6.2.2]
+
+* build frontend sources
+
 ## [6.2.1]
 
 * fix building classic entry scripts as `iife`
